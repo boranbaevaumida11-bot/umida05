@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dasturiy Ta'minat Sapasın Basqarıw hám Testlew — Keńeytirilgen Portal</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* Shep táreptegi menyu (Sidebar) */
+        .sidebar {
+            width: 340px;
+            height: 100vh;
+            background-color: #1e293b;
+            color: #fff;
+            position: fixed;
+            overflow-y: auto;
+            padding: 20px 10px;
+            z-index: 100;
+        }
+
+        .sidebar h2 {
+            font-size: 18px;
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334155;
+            color: #38bdf8;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            border: 1px solid #334155;
+            background-color: #0f172a;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li {
+            margin-bottom: 6px;
+        }
+
+        .sidebar ul li a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 10px;
+            border-radius: 6px;
+            transition: all 0.3s;
+            line-height: 1.4;
+        }
+
+        .sidebar ul li a:hover {
+            background-color: #334155;
+            color: #fff;
+            padding-left: 15px;
+        }
+
+        /* Oń táreptegi tiykarg'ı kontent */
+        .main-content {
+            margin-left: 340px;
+            padding: 40px;
+            width: calc(100% - 340px);
+            max-width: 1100px;
+        }
+
+        header {
+            background-image: linear-gradient(135deg, #0284c7 0%, #1e3a8a 100%);
+            color: white;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #e0f2fe;
+            font-size: 16px;
+        }
+
+        /* Temalar bo'limi */
+        .section-card {
+            background-color: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            scroll-margin-top: 20px;
+        }
+
+        .section-card h2 {
+            color: #0369a1;
+            font-size: 22px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+        }
+
+        .topic-image {
+            width: 100%;
+            max-height: 380px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .section-card p {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .section-card ul, .section-card ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+        }
+
+        .section-card ul li, .section-card ol li {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #334155;
+            margin-bottom: 10px;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        /* Kesteler */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        table, th, td {
+            border: 1px solid #cbd5e1;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 12px;
+            color: #334155;
+            vertical-align: top;
+        }
+
+        /* Ámaliy Masalalar Bloki */
+        .problem-box {
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-left: 5px solid #0284c7;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+        }
+
+        .problem-box h4 {
+            color: #0f172a;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .problem-box .solution {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #e2e8f0;
+            color: #16a34a;
+            font-weight: 500;
+        }
+
+        .info-box {
+            background-color: #f0fdf4;
+            border-left: 5px solid #22c55e;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        footer {
+            margin-top: 60px;
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 14px;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Mazmunı</h2>
+        <input type="text" id="searchInput" class="search-box" placeholder="Temanı izlew..." onkeyup="filterTopics()">
+        <ul id="topicList">
+            <li><a href="#m1">1. Sapa usılları. Onim hám procass sapası</a></li>
+            <li><a href="#m2">2. Sapanı qadaǵalaw basqıshları</a></li>
+            <li><a href="#m3">3. Effektivlik hám isenimlilik</a></li>
+            <li><a href="#m4">4. Sapaǵa tásir etiwshi faktorlar</a></li>
+            <li><a href="#m5">5. Muǵdarlıq bahalaw hám metrikalar</a></li>
+            <li><a href="#m6">6. Sapa kriferiyaları (ISO/IEC 25010)</a></li>
+            <li><a href="#m7">7. Islep shıǵarıw standartları túrleri</a></li>
+            <li><a href="#m8">8. Programmalıq táminattı sertifikatlaw</a></li>
+            <li><a href="#m9">9. Sapanı basqarıw hám TQM</a></li>
+            <li><a href="#m10">10. Islep shıǵarıw procesi sapası hám QA</a></li>
+            <li><a href="#m11">11. Texnikalıq sapa basqarıwı hám CI/CD</a></li>
+            <li><a href="#m12">12. Islep shıǵarıw procesin basqarıw</a></li>
+            <li><a href="#m13">13. Qara qutı hám Aq qutı testlew usılları</a></li>
+            <li><a href="#m14">14. Test plan, Verifikaciya hám Validaciya</a></li>
+            <li><a href="#m15">15. Huquqıy tártip, CMMI hám SPICE modelleri</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Dasturiy Ta'minat Sapasın Basqarıw hám Testlew</h1>
+            <p>15 fundamental tema boyınsha keńeytirilgen akademiyalıq, ámaliy hám uqıp bilimler sisteması.</p>
+        </header>
+
+        <section id="m1" class="section-card">
+            <h2>1. Dasturiy ta’minat sapasın táminlew usılları. Onim hám process sapası</h2>
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=80" alt="Software Quality" class="topic-image">
+            <p>Dasturiy ta'minot sapası (Software Quality) — bul programmanıń texnikalıq specifikaciyalarǵa hám paydalanıwshınıń zárúrliklerine sáykes keliw dárejesi. Sapanı táminlew eki áhmiyetli baǵdarǵa bólinedi:</p>
+            <ul>
+                <li><span class="highlight">Onim sapası (Product Quality):</span> Tayın programmanıń qásiyetlerin ańlatadı. Buǵan qáwipsizlik, tezkorlıq, qáteleriz islew hám resurslardan durıs paydalanıw kiredi.</li>
+                <li><span class="highlight">Process sapası (Process Quality):</span> Dasturiy ta'minottı islep shıǵarıw procesiniń durıs shólkemlestirilgenligin bildiredi. Buǵan metodologiyalardı qollanıw, hújjetler júrgiziw hám rásmiy múddetlerge ámel etiw kiredi.</li>
+            </ul>
+            <table>
+                <tr>
+                    <th>Sapa Túri</th>
+                    <th>Fokus Obyekti</th>
+                    <th>Tiykarǵı Shınıǵıwlar</th>
+                    <th>Qadaǵalaw Usılı</th>
+                </tr>
+                <tr>
+                    <td><b>Onim Sapası</b></td>
+                    <td>Kod, interfeys, mag'lıwmatlar bazası</td>
+                    <td>Funkcional testlew, stress test, qáwipsizlik auditi</td>
+                    <td>Reaktiv (Qátelerdi tabıw)</td>
+                </tr>
+                <tr>
+                    <td><b>Process Sapası</b></td>
+                    <td>Metodologiya, jámáátlik ortalıq, SDLC</td>
+                    <td>Proceslerdi standartlastırıw, treningler, kod tahlili</td>
+                    <td>Preventiv (Qátelerdiń aldın alıw)</td>
+                </tr>
+            </table>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Bank qosimshası júdá tez islemekte, biraq geyde aqsha ótkeriwlerinde mantiqlıq qáteler baqlanbaqta. Bul jerde sapanıń qaysı túri buzılǵan hám onı ońlaw uşın ne qılıw kerek?</p>
+                <p class="solution"><b>Sheshimi:</b> Bul jerde tikkey "Onim sapası" buzılǵan. Mashqalanıń tiykarǵı tamırı "Process sapası"nıń dros bolmaǵanında, yaǵnıy unit testlerdi jazıw májburiyati hám kod tahlili (Code Review) procesleri durıs jolǵa qoyılmaǵanlıǵında. Ońlaw uşın proceske májburiy mantiqlıq testlew basqıshın kirgiziw kerek.</p>
+            </div>
+        </section>
+
+        <section id="m2" class="section-card">
+            <h2>2. Dasturiy ta’minot sapasın qadaǵalaw basqıshları</h2>
+            <img src="https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=800&q=80" alt="Quality Control Steps" class="topic-image">
+            <p>Sapanı qadaǵalaw (Quality Control - QC) sistemalı hám izbe-iz qádemlerden iborat bolıp, programmanıń hayatlıq cikli dawamında qáteliklerdi kemeytiwge qaratılǵan:</p>
+            <ol>
+                <li><span class="highlight">Talaplardı tahlil qılıw basqıshı:</span> Sistema talaplarınıń mantiqlıq qáteleri saplastırıladı.</li>
+                <li><span class="highlight">Dizayn hám arxitektura tekseriwi:</span> Sistema bólimleri hám mag'lıwmatlar aǵımınıń qáwipsizligi tastıyıqlanadı.</li>
+                <li><span class="highlight">Kod dárejesindegi qadaǵalaw (Static Code Analysis):</span> Kod jazıw standartlarına sáykeslik tekseriledi.</li>
+                <li><span class="highlight">Dinamikalıq testlew:</span> Programma iske túsirilip, unıń hár qıylı ortalıqlardaǵı múnásibeti úyreniledi.</li>
+            </ol>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Proyekt juvmaǵında málim bolıwınsha, programmanıń mag'lıwmatlar bazası arxitekturası úlken júklemelerge shday almaydı. Usı qáte sapa qadaǵalawınıń qaysı basqıshında dıqqattan shette qalǵan?</p>
+                <p class="solution"><b>Sheshimi:</b> Usı fundamental qáte "Dizayn hám arxitektura tekseriwi" basqıshında ótkizip jiberilgen. Eger dáslepki basqıshda arxitektura modeli stress test scenariylari menen tekserilgende edi, kod jazıwdan buring'ı original dizayn ońlanǵan bolar edi.</p>
+            </div>
+        </section>
+
+        <section id="m3" class="section-card">
+            <h2>3. Dasturiy ta’minot effektivligi hám isenimliligi</h2>
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Efficiency and Reliability" class="topic-image">
+            <p>Programmanıń tabıslı bolıwı unıń texnikalıq resurslardı qanshelik únemli sarp qılıwı hám paydalanıwshıǵa qanshelik isenimli xızmet kórsetiwine baylanıslı:</p>
+            <ul>
+                <li><span class="highlight">Effektivlik (Efficiency):</span> Málim wazıpanı orınlaw uşın sarp etiletuǵın waqıt hám kompyuter resursları (RAM, CPU, Tarmaq) qatnasıdır. Optimal programma minimal yadd penen maksimal tezlikti kórsetiwi kerek.</li>
+                <li><span class="highlight">Isenimlilik (Reliability):</span> Programmanıń málim bir waqıt aralıǵında hár qanday shárayatlarda qáteleriz uzlıqsız islew itimallıǵıdır. Buǵan MTBF (Mean Time Between Failures) kórsetkishi arqalı baha beriledi.</li>
+            </ul>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Masala:</b> Elektronlıq sawda veb-saytı 30 kún (720 saat) dawamında isledi. Usı waqıt ishinde sistemada 4 márte jiddiy úzilis (crash) júz berdi hám hár bir úzilisti ońlawǵa ortasha 1.5 saat waqıt ketti. Sistemanıń isenimlilik (Availability) koefficiyentin procentte esaplań.</p>
+                <p class="solution"><b>Sheshimi:</b> <br>
+                Ulıwma nasazlıq waqtı (Downtime) = 4 * 1.5 = 6 saat.<br>
+                Paydalı jumıs waqtı (Uptime) = 720 - 6 = 714 saat.<br>
+                Isenimlilik (Availability) = (Uptime / Ulıwma waqıt) * 100% = (714 / 720) * 100% = <b>99.16%</b>.</p>
+            </div>
+        </section>
+
+        <section id="m4" class="section-card">
+            <h2>4. Dasturiy ta’minot sapaǵa tásir etiwshi faktorlar. Sapa kórsetkishleri hám mánisleri</h2>
+            <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80" alt="Quality Factors" class="topic-image">
+            <p>Dasturiy ta'minot sapasın baholash uşın McCall modeli qollanıladı. Bul model sapanı úsh tiykarǵı kózqarastan tahlil etedi:</p>
+            <ul>
+                <li><b>Product Operation (Paydalanıw qásiyetleri):</b> Durıslıq, isenimlilik, sarnjamlıq, qáwipsizlik, paydalanıw qolaylıǵı.</li>
+                <li><b>Product Revision (O'zgerisler hám texnikalıq xızmet):</b> Kodtıń túsinikliligi, maslasuwshańlıǵı, testlewge qolaylıǵı.</li>
+                <li><b>Product Transition (Kóship ótiw imkaniyatları):</b> Portativlik (hár qıylı operacion sistemalarda islew), qayta isletiliwsheńlik (Reusability).</li>
+            </ul>
+        </section>
+
+        <section id="m5" class="section-card">
+            <h2>5. Dasturiy ta’minot sapasın muǵdarlıq bahalaw</h2>
+            <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Quantitative Assessment" class="topic-image">
+            <p>Sapa dárejesin matematikalıq hám muǵdarlıq bahalaw uşın standartlastırılǵan metrikalar sisteması qollanıladı. Bul basqarıwshılárǵa proyekt jaǵdayın anıq sanlarda kórw imkanın beredi.</p>
+            <div class="info-box">
+                <strong>Tiykarǵı Metrikalar Formulaları:</strong><br>
+                $$\text{Defektler tığızlıǵı (Defect Density)} = \frac{\text{Anıqlang'an ulıwma defektler sanı}}{\text{Kod qatarları kólemi (KLOC)}}$$
+                $$\text{Test qamrawı (Code Coverage)} = \frac{\text{Testler tárepinen orınlang'an qatarlar}}{\text{Ulıwma kod qatarları sanı}} \times 100\%$$
+            </div>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Masala:</b> Kompaniya jazǵan programmanıń ulıwma kólemi 80 000 qatar kodtı (80 KLOC) quraydı. Sapanı qadaǵalaw jámááti sınawlar dawamında 400 qatelik anıqladı. Programmanıń defektler tıǵızlıǵın esaplań hám baha beriń.</p>
+                <p class="solution"><b>Sheshimi:</b> Defekt tıǵızlıǵı = 400 / 80 = <b>5 defekt / KLOC</b>. Xalqarı ámaliyotta hár mıń qatar kodqa 1–5 shekem bolǵan defekt ortasha turaqlı sapa belgisi esaplanadı.</p>
+            </div>
+        </section>
+
+        <section id="m6" class="section-card">
+            <h2>6. Dasturiy ta’minot uşın sapa kriteriyaları (ISO/IEC 25010)</h2>
+            <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?auto=format&fit=crop&w=800&q=80" alt="ISO 25010" class="topic-image">
+            <p>ISO/IEC 25010 xalqarı standartı programma sapasın 8 tiykarǵı kriteriyaǵa bólinedi. Hár bir kriteriya ishki sub-kriteriyalardan iborat bolıp, sistemanıń tolıq arxitekturasın qamtiydı. Mısalı, isenimlilik kriteriyasınıń ishine qátege shdamlıqlıq (fault tolerance) hám qayta tikleniwsheńlik (recoverability) kiredi.</p>
+            
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Mobil qosimsha internet úzilip qalǵanda crash bolmastan, mag'lıwmatlardı telefonda saqlap qaldı hám internet kelganda bazaga jiberdi. ISO 25010 boyınsha bul qaysi kriteriya?</p>
+                <p class="solution"><b>Sheshimi:</b> Bul tikkey <b>Isenimlilik (Reliability)</b> kriteriyasınıń "Qátege shdamlıqlıq" (Fault tolerance) sub-kriteriyasına kiredi. Sistema sırtqı unamsız tásir astında da óz jumısın toqtatpadı.</p>
+            </div>
+        </section>
+
+        <section id="m7" class="section-card">
+            <h2>7. Dasturiy ta’minotni islep shıǵarıw standartları túrleri</h2>
+            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=800&q=80" alt="Standards Types" class="topic-image">
+            <p>Dastur muhandisliginde xalqarı standartlar proyektlerdiń tártipli hám qateleriz juvmaqlanıwın táminleydi:</p>
+            <table>
+                <tr>
+                    <th>Standart</th>
+                    <th>Tiykarǵı Maqseti</th>
+                    <th>Qayerde Qollanıladı</th>
+                </tr>
+                <tr>
+                    <td><b>ISO/IEC 12207</b></td>
+                    <td>Programma hayatlıq ciklindegi proceslerdi basqarıw</td>
+                    <td>Barlıq túrdegi kommerciya proyektlerinde</td>
+                </tr>
+                <tr>
+                    <td><b>ISO 9001</b></td>
+                    <td>Sapa menejmenti sistemasınıń ulıwma talapları</td>
+                    <td>IT kompaniyalardıń shólkemlestiriw dúzilisinde</td>
+                </tr>
+                <tr>
+                    <td><b>IEEE 730</b></td>
+                    <td>Dasturiy ta'minot sapasın táminlew (SQA) rejeleri</td>
+                    <td>Úlken hám kritik áhmiyetke iye proyektlerde</td>
+                </tr>
+            </table>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Jańa shólkemlestirilgen IT startap óz ónimlerin Evropa bazarına eksport qılmaqshı. Kliyentler olardan kompaniya basqarıw sisteması xalqarı talaplarǵa sáykesligini tastıyıqlawshı sertifikat soramaqta. Startap dáslep qaysı standarttı joriy qılıwı kerek?</p>
+                <p class="solution"><b>Sheshimi:</b> Kompaniya dárejesindegi basqarıw hám biznes procesleriniń sapasın tastıyıqlaw uşın dáslep <b>ISO 9001</b> (Sapa menejmenti sisteması) standartın joriy qılıp, sertifikat alıwları kerek.</p>
+            </div>
+        </section>
+
+        <section id="m8" class="section-card">
+            <h2>8. Dasturiy ta’minotni sertifikatlaw</h2>
+            <img src="https://images.unsplash.com/photo-1589330694653-ded6df03f754?auto=format&fit=crop&w=800&q=80" alt="Certification Processes" class="topic-image">
+            <p>Sertifikatlashtırıw — bul programmanıń texnikalıq hújjetleri hám qáwipsizlik qaǵıydaları xalqarı andozalarǵa sáykes keliwini rasmiy úshinshi tárep tekseriwi arqalı tastıyıqlaw procesidir. Medicinalıq apparat programmaları, avtopilot sistemaları hám bank sistemaları sertifikatsız bazarǵa shıǵarılmaydı.</p>
+        </section>
+
+        <section id="m9" class="section-card">
+            <h2>9. Dasturiy ta’minot sapasın basqarıw kontseptsiyası hám TQM</h2>
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=800&q=80" alt="TQM Principles" class="topic-image">
+            <p>Total Quality Management (TQM - Ulıwma sapa basqarıwı) kontseptsiyası kárxanadaǵı hár bir xodimdiń sapa uşın teńdey juapkár bolıwın talap qıladı. Unıń 3 tiykarǵı ústini bar: Kliyent zárúrligini birinshi orınǵa qoyıw, proceslerdi uzlıqsız jorıylastırıw (Kaizen) hám xodimlardi tolıq tartıw.</p>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Kompaniyada dasturchilar jámááti "Sapa menen tek testerlar bánt bolıwı kerek, biziń wazıpaımız tek kod jazıw" degen pikrde. Usı yondashuv TQM prinsiplarına sáykes keletuǵın ba?</p>
+                <p class="solution"><b>Sheshimi:</b> Mútláqo sáykes kelmeydi. TQM (Total Quality Management) filosofiyasına kóre, sapa juvmaqlawshı nátiyje emes, bálki pútkil jámááttiń (menejer, dasturchi, tester, dizayner) ulıwma juapkárshiligidir. Sapanı tek aqırǵı basqıshda tekseriw úlken resurs joytılıwına alıp keledi.</p>
+            </div>
+        </section>
+
+        <section id="m10" class="section-card">
+            <h2>10. Islep shıǵarıw procesi sapası hám QA</h2>
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=80" alt="Quality Assurance Process" class="topic-image">
+            <p>Quality Assurance (QA) preventiv procesdir. Ol programmada qáte shıǵıwın kútip otırmaydı, bálki qáte shıǵıw itimallıǵı bolǵan proceslerdi aldın ala saplastıradı. QA jumısı Deming cikline (PDCA: Plan-Do-Check-Act) tiykarlanadı.</p>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Proyektte hár sapar jańa funkciya qosılǵanda eski funkciyalar islemey qolıp atır. QA muhandisi bunı saplastırıw uşın qanday sistemalı procesti joriy qılıwı kerek?</p>
+                <p class="solution"><b>Sheshimi:</b> QA muhandisi proceske májburiy <b>Regressiv testlew (Regression Testing)</b> tártibin hám CI/CD avtomatlastırılǵan test sistemasınıń qosıwı kerek. Bul hár bir jańa kod qosılǵanda eski sistemanıń buzılmaǵanlıǵın avtomatikalıq tekseredi.</p>
+            </div>
+        </section>
+
+        <section id="m11" class="section-card">
+            <h2>11. Texnikalıq sapa basqarıwı hám CI/CD</h2>
+            <img src="https://images.unsplash.com/photo-1618401471353-b98aedd07871?auto=format&fit=crop&w=800&q=80" alt="CI/CD Pipeline" class="topic-image">
+            <p>Texnikalıq sapanı basqarıw muhandislik dárejesindegi avtomatlastırıw hisoplanadı. Continuous Integration (CI) dasturchilar jazǵan kodtı doimiy túrde bitta tiykarǵı tarmoqqa jıynaw hám testlew, Continuous Deployment (CD) bolsa unı avtomatik túrde serverge júklew procesidir.</p>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Jámááttı 5 dasturchi isleydi hám hápte aqırında hámme óz kodların qosqanda júdá kóp konfliktler hám qáteler júzege keledi. Bul mashqalanı hal qılıw uşın qanday DevOps texnikası jetispey atır?</p>
+                <p class="solution"><b>Sheshimi:</b> Bul jerde <b>Continuous Integration (CI)</b> procesi jetispey atır. Dasturchilar háptede bir márte emes, bálki hár kúni bir neshe márte óz kodların ulıwma repozitoriyǵa jiberiwleri (commit) hám ol jerde avtomatik unit testler iske túsiriw jolǵa qoyılıwı kerek.</p>
+            </div>
+        </section>
+
+        <section id="m12" class="section-card">
+            <h2>12. Dasturiy ta’minotni islep shıǵarıw procesin basqarıw</h2>
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Project Management" class="topic-image">
+            <p>Loyiha basqarıwında metodologiyanı durıs tańlaw sapaǵa tásir qıladı. <b>Waterfall</b> modeli qat'iy hám o'zgerislerge maslasuwshań bolmaǵan proyektler uşın isletilse, <b>Agile/Scrum</b> modeli bugin'gi kúnde tez o'zgeriwshań bazar talaplarına sáykes keletuǵın iterativ yondashuv hisoplanadı.</p>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Buyurtmachi proyekt dawamında talaplardı tez-tez o'zgartirip turishini málim qıldı. Loyiha menejeri usı jaǵdayda qaysi metodologiyanı tańlasa, ónim sapası hám jámáát qáwipsizligi táminlenadi?</p>
+                <p class="solution"><b>Sheshimi:</b> Menejer <b>Agile (Scrum yamasa Kanban)</b> metodologiyasini tańlashi shart. Sebebi Waterfall modelinde talaplardıń o'zgerwi proyektni basınan baslawǵa hám sapanıń keskin túsip ketiwine alıp keledi. Agile bolsa hár bir iteratsiyada (sprintda) o'zgerislerdi ańsat qabıllaydı.</p>
+            </div>
+        </section>
+
+        <section id="m13" class="section-card">
+            <h2>13. Qara qutı hám Aq qutı testlew usılları</h2>
+            <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?auto=format&fit=crop&w=800&q=80" alt="Testing Types" class="topic-image">
+            <p>Testlew muhandisligi tiykarınan eki jondashuvǵa tayanadı:</p>
+            <ul>
+                <li><b>Qara qutı (Black Box):</b> Programmanıń ishki kodi tekserilmeydi. Sistemaga kiriwshi mag'lıwmat beriledi hám shıǵıwshi nátiyje kutilgenine sáykesligi solıstırıladı. Chegaraviy qiymatlar tahlili (BVA) bul usıldıń eń nátiyjeli bólimidir.</li>
+                <li><b>Aq qutı (White Box):</b> Programmanıń derek kodi, sikllari, shartleri hám ishki mantiqlıq aǵımları tolıq qamrab alınadı hám test skriptleri jazıladı.</li>
+            </ul>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Masala:</b> Qamsızlandırıw saytı 18 jastan 60 jasqa shekem bolǵan shaxslarǵa xızmet kórsetedi. Chegaraviy qiymatlar tahlili (BVA) qaǵıydasına kóre, sistemani sındırıw hám tekseriw uşın qaysi jas mánislerin test scenariysine kirgiziw kerek?</p>
+                <p class="solution"><b>Sheshimi:</b> Chegara noqatları 18 hám 60. BVA-ǵa kóre test mánisleri tómendegishe boladı: <b>17, 18, 19</b> (tómengi chegara testi) hám <b>59, 60, 61</b> (joqarı chegara testi).</p>
+            </div>
+        </section>
+
+        <section id="m14" class="section-card">
+            <h2>14. Test plan, Verifikaciya hám Validaciya</h2>
+            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=800&q=80" alt="V and V Model" class="topic-image">
+            <p>Dasturiy ta'minottı sınawdan ótkiziwde eki áhmiyetli filosofiya bar:</p>
+            <ul>
+                <li><span class="highlight">Verifikaciya (Verification):</span> "Biz ónimdi durıs joybarlastırıp atırmız ba?". Programmanıń arxitekturasi hám kodi belgilengen talapnama hám hújjetlerge sáykesligini tekseriw procesi.</li>
+                <li><span class="highlight">Validaciya (Validation):</span> "Biz durıs ónim jaratıp atırmız ba?". Yakuniy ónimniń kliyent hám aqırǵı paydalanıwshı real zárúrliklerine sáykes keliwini tekseriw.</li>
+            </ul>
+
+            <div class="problem-box">
+                <h4>📌 Ámaliy Masala / Keys:</h4>
+                <p><b>Jaǵday:</b> Jámáát barlıq texnikalıq tapsırmalardı mútláqo tolıq orınlap programma jarattı, biraq bazarǵa shıqqach, kliyentler buyırtpa beriw túymesini taba almay programmanı óshirip tasladı. Bul jerde qaysi proces áhmiyetsiz qaldırılǵan?</p>
+                <p class="solution"><b>Sheshimi:</b> Bul jerde Verifikaciya 100% utıslı bolǵan (hújjetke sáykes isleshlengen), biraq <b>Validaciya procesi barbod bolǵan</b>, sebebi real paydalanıwshınıń ergonomikası hám zárúrligi esapqa alınmaǵan.</p>
+            </div>
+        </section>
+
+        <section id="m15" class="section-card">
+            <h2>15. Huquqıy tártip, CMMI hám SPICE modelleri</h2>
+            <img src="https://images.unsplash.com/photo-1450133064473-71024230f91b?auto=format&fit=crop&w=800&q=80" alt="CMMI Model" class="topic-image">
+            <p>Kompaniyalardıń dasturiy ta'minot islep shıǵarıwdaǵı professional kónlikpesin baholash uşın CMMI (Capability Maturity Model Integration) modeli qollanıladı. Ol 5 dárejedan iborat:</p>
+            <ol>
+                <li><b>Initial (Baslanǵısh):</b> Procesler xaotik hám aldınnan aytıp bolmaytuǵın jaǵdayda.</li>
+                <li><b>Managed (Basqarılatuǵın):</b> Proyektler dárejesinde jobalastırıw hám qadaǵalaw bar.</li>
+                <li><b>Defined (Belgilengen):</b> Kompaniya miqyosında birden-bir sistemalı standartlar bar.</li>
+                <li><b>Quantitatively Managed (Muǵdarlıq basqarılatuǵın):</b> Sapa statistik metrikalar menen basqarıladı.</li>
+                <li><b>Optimizing (Optimallastırılǵan):</b> Procesler innovaciyalar tiykarında doimiy óz-ózini rawajlandıradi.</li>
+            </ol>
+            
+            <div class="info-box">
+                <strong>Juwmaq:</strong> Zamanag'ı dasturiy muhandislikte sapa tosındı tushunisha emes, bálki anıq metrikalar, xalqarı ISO standartları, durıs QA basqarıwı hám sistemalı testlew procesleriniń qat'iy integraciyasıdır.
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 Dasturiy Muhandislik Sapa Menejmenti Platforması. Barlıq huquqlar qorǵalǵan.</p>
+        </footer>
+    </main>
+
+    <script>
+        function filterTopics() {
+            var input = document.getElementById('searchInput');
+            var filter = input.value.toUpperCase();
+            var ul = document.getElementById('topicList');
+            var li = ul.getElementsByTagName('li');
+
+            for (var i = 0; i < li.length; i++) {
+                var a = li[i].getElementsByTagName('a')[0];
+                var textValue = a.textContent || a.innerText;
+                if (textValue.toUpperCase().indexOf(filter) > -1) {
+                    li[i].style.display = "";
+                } else {
+                    li[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>
